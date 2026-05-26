@@ -1,0 +1,25 @@
+/**
+ * Cloudflare Worker config for the PayToonl map API.
+ * Replace the placeholder `database_id` after running:
+ * `npx wrangler d1 create payto-map-db`
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "payto-map",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-05-26",
+	"observability": {
+		"enabled": true
+	},
+	"routes": [
+		"map.payto.onl/*"
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "payto-map-db",
+			"database_id": "76fb0ad2-f2f2-4927-9933-e9fcea5282d1",
+			"migrations_dir": "db/migrations"
+		}
+	]
+}

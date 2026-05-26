@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>PayTo MapLibre Example</title>
+		<link
+			href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css"
+			rel="stylesheet"
+		/>
+		<style>
+			html,
+			body,
+			#map {
+				height: 100%;
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="map"></div>
+		<script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+		<script>
+			const map = new maplibregl.Map({
+				container: "map",
+				style: "https://demotiles.maplibre.org/style.json",
+				center: [17.1077, 48.1486],
+				zoom: 6,
+			});
+
+			map.addControl(new maplibregl.NavigationControl(), "top-right");
+
+			map.on("load", () => {
+				map.addSource("locations", {
+					type: "geojson",
+					data: "https://map.payto.onl/api/v1/locations",
+				});
+
+				map.addLayer({
+					id: "locations-circle",
+					type: "circle",
+					source: "locations",
+					paint: {
+						"circle-radius": 6,
+						"circle-color": "#00897b",
+						"circle-stroke-width": 2,
+						"circle-stroke-color": "#ffffff",
+					},
+				});
+
+				map.addLayer({
+					id: "locations-label",
+					type: "symbol",
+					source: "locations",
+					layout: {
+						"text-field": ["get", "name"],
+						"text-offset": [0, 1.2],
+						"text-anchor": "top",
+						"text-size": 12,
+					},
+					paint: {
+						"text-color": "#102a43",
+					},
+				});
+			});
+		</script>
+	</body>
+</html>
