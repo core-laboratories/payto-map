@@ -1,0 +1,44 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+build/
+.tmp/
+.cache/
+
+# wrangler
+.wrangler/
+.dev.vars
+.dev.vars.*
+.cloudflare/
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+
+# editors
+.vscode/
+.idea/
+
+# typescript
+*.tsbuildinfo
+
+# misc
+coverage/
